@@ -10,7 +10,7 @@ public class CharakterClient {
 
         while (true) {
             System.out.println("\n--- HELDEN-DATENBANK ---");
-            System.out.println("1) Liste | 2) Neu | 5) Performance-Check (QBE/NQ/SODA) | 6) Exit");
+            System.out.println("1) Liste | 2) Neu | 3) Level-Up | 4) Loeschen | 5) Performance-Check | 6) Exit");
             System.out.print("Wahl: ");
             String wahl = sc.nextLine();
             if (wahl.equals("6")) break;
@@ -24,21 +24,36 @@ public class CharakterClient {
                     String line;
                     while ((line = in.readLine()) != null) System.out.println(" > " + line);
                 } 
-                else if (wahl.equals("5")) {
-                    System.out.println("\nModus wählen: A (QBE), B (NQ), C (SODA)");
-                    String mode = sc.nextLine().toUpperCase();
-                    System.out.print("Name suchen: ");
-                    String name = sc.nextLine();
-                    
-                    out.println("FIND:" + mode + ":" + name);
-                    
-                    String response;
-                    while ((response = in.readLine()) != null) {
-                        System.out.println("SERVER-ANTWORT: " + response);
-                    }
+                else if (wahl.equals("2")) {
+                    System.out.print("Name des neuen Helden: "); String n = sc.nextLine();
+                    System.out.print("Klasse (Krieger/Magier...): "); String k = sc.nextLine();
+                    out.println("ADD:" + n + ":" + k);
+                    System.out.println("Server: " + in.readLine());
                 }
-                // ... (Restliche Logik für ADD/UP/DEL) ...
-            } catch (IOException e) { System.out.println("Fehler: " + e.getMessage()); break; }
+                else if (wahl.equals("3")) {
+                    System.out.print("Name für Level-Up: "); String n = sc.nextLine();
+                    System.out.print("Klasse zur Bestätigung: "); String k = sc.nextLine();
+                    out.println("UP:" + n + ":" + k);
+                    System.out.println("Server: " + in.readLine());
+                }
+                else if (wahl.equals("4")) {
+                    System.out.print("Name zum Löschen: "); String n = sc.nextLine();
+                    System.out.print("Klasse zur Bestätigung: "); String k = sc.nextLine();
+                    out.println("DEL:" + n + ":" + k);
+                    System.out.println("Server: " + in.readLine());
+                }
+                else if (wahl.equals("5")) {
+                    System.out.println("Modus: A (QBE), B (NQ), C (SODA)");
+                    String mode = sc.nextLine().toUpperCase();
+                    System.out.print("Name suchen: "); String name = sc.nextLine();
+                    out.println("FIND:" + mode + ":" + name);
+                    String res;
+                    while ((res = in.readLine()) != null) System.out.println("Res: " + res);
+                }
+            } catch (IOException e) {
+                System.out.println("Verbindung zum Server (10.23.0.12) fehlgeschlagen!");
+                break;
+            }
         }
     }
 }
